@@ -2,1752 +2,454 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YESKPN.in — Mobile App Prototype (2026)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YESKPN.in — Products</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./logo-192.png" />
+  <link rel="apple-touch-icon" href="./logo-192.png" />
   <style>
     :root {
-      --navy: #0a192f;
-      --teal: #0f4c5c;
-      --teal-light: #16697a;
-      --gold: #d4af37;
-      --gold-light: #f3d678;
-      --bg: #f4f7f9;
+      --bg: #0f172a;
       --card: #ffffff;
-      --text: #0f172a;
+      --ink: #0f172a;
       --muted: #64748b;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --pill-bg: #f1f5f9;
+      --badge-bg: #fef3c7;
+      --badge-ink: #92400e;
       --border: #e2e8f0;
-      --success: #059669;
-      --danger: #e11d48;
-      --radius: 16px;
-      --shadow: 0 4px 14px rgba(10, 25, 47, 0.08);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    body.kirana-mode {
+      --accent: #14532d;
+      --badge-bg: #dcfce7;
+      --badge-ink: #166534;
     }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at top, #17304d 0%, #07111f 100%);
-      color: var(--text);
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 16px 12px 92px;
     }
-
-    /* Realistic Vertical Smartphone Frame (Desktop) */
     .phone-frame {
-      position: relative;
-      width: 390px;
-      height: 820px;
-      max-height: calc(100vh - 32px);
-      background: var(--bg);
-      border-radius: 40px;
-      border: 10px solid #0b1320;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.25);
+      width: 100%;
+      max-width: 440px;
+      background: #f8fafc;
+      border-radius: 28px;
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      border: 6px solid #1e293b;
+    }
+    header {
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 14px 16px;
       display: flex;
-      flex-direction: column;
-    }
-
-    /* Mobile Full Viewport */
-    @media (max-width: 480px) {
-      body {
-        padding: 0;
-        background: var(--bg);
-      }
-      .phone-frame {
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-        max-height: none;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-      }
-    }
-
-    /* Screen Container */
-    .screen {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      background: var(--bg);
-      overflow: hidden;
-    }
-    .screen.active {
-      display: flex;
-    }
-
-    /* =========================
-       1. SPLASH SCREEN
-       ========================= */
-    .splash-screen {
-      background: linear-gradient(160deg, var(--navy) 0%, #0d2b45 48%, var(--teal) 100%);
-      color: #ffffff;
-      padding: 36px 22px 26px;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      text-align: center;
+      gap: 10px;
     }
-    .splash-glow {
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
-      top: -40px;
-      right: -50px;
-      pointer-events: none;
-    }
-    .splash-logo-wrap {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 4px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 22px rgba(212, 175, 55, 0.35);
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px;
-      animation: floatLogo 3s ease-in-out infinite;
-    }
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .splash-title {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-    }
-    .splash-title span { color: var(--gold-light); }
-    .splash-sub {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-top: 4px;
-      font-weight: 600;
-    }
-    .splash-badge {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-    }
-
-    /* 2x2 Glassmorphic Feature Grid */
-    .splash-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 18px 0;
-    }
-    .splash-feat {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
-      border-radius: 16px;
-      padding: 14px 12px;
-      text-align: left;
-    }
-    .splash-feat-icon { font-size: 20px; margin-bottom: 6px; }
-    .splash-feat-title { font-size: 12px; font-weight: 800; color: #fff; line-height: 1.25; }
-    .splash-feat-sub { font-size: 10px; color: #cbd5e1; margin-top: 3px; }
-
-    /* Buttons */
-    .btn-gold {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f3d678 0%, var(--gold) 100%);
-      color: var(--navy);
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
-      transition: transform 0.15s ease;
-    }
-    .btn-gold:active { transform: scale(0.98); }
-
-    .btn-primary {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-primary:active { transform: scale(0.98); }
-
-    /* =========================
-       2 & 3. ONBOARDING SCREENS
-       ========================= */
-    .onboard-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-      color: #fff;
-      padding: 24px 18px 18px;
-      text-align: center;
-    }
-    .onboard-header h2 { font-size: 19px; font-weight: 900; }
-    .onboard-header p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
-    .onboard-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-    }
-    .lang-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .lang-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: all 0.15s ease;
-    }
-    .lang-card.active {
-      border-color: var(--teal);
-      background: #e6f4f7;
-    }
-    .lang-native { font-size: 16px; font-weight: 800; color: var(--navy); }
-    .lang-en { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .perm-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-    .perm-top { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
-    .perm-icon {
+    .brand img {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: #e6f4f7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .perm-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
-    .perm-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-    .perm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .perm-btn {
-      padding: 8px;
       border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .perm-btn.allow.active {
-      background: #dcfce7;
-      border-color: var(--success);
-      color: #065f46;
-    }
-    .perm-btn.deny.active {
-      background: #ffe4e6;
-      border-color: var(--danger);
-      color: #9f1239;
-    }
-
-    .onboard-foot {
-      padding: 14px 16px 20px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-    }
-
-    /* =========================
-       4. MAIN APP LAYOUT
-       ========================= */
-    .app-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 3px 12px rgba(10, 25, 47, 0.25);
-      z-index: 20;
-    }
-    .hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .hdr-back {
-      display: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 800;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-    .hdr-back.visible { display: flex; }
-    .hdr-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      object-fit: cover;
       background: #fff;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
-    .hdr-title { font-size: 14.5px; font-weight: 900; line-height: 1.1; }
-    .hdr-title span { color: var(--gold-light); }
-    .hdr-sub { font-size: 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hdr-right { display: flex; align-items: center; gap: 6px; }
-    .hdr-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      background: rgba(255, 255, 255, 0.14);
+    .brand-title { font-weight: 700; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 12px; opacity: 0.85; }
+    .lang-btn {
+      background: rgba(255,255,255,0.16);
       color: #fff;
-      font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-
-    .app-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 12px 92px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-    }
-
-    /* Dual Mode Toggle */
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 10px;
+      gap: 8px;
+      padding: 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
     }
     .mode-btn {
-      padding: 9px 8px;
-      border: none;
+      padding: 10px;
       border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
       cursor: pointer;
-      color: var(--muted);
-      background: transparent;
     }
     .mode-btn.active {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-      color: var(--gold-light);
-      box-shadow: 0 3px 10px rgba(10, 25, 47, 0.25);
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
     }
-
-    /* Search Bar */
-    .search-wrap {
+    .search-box {
       display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 8px;
+      padding: 12px;
     }
-    .search-input {
+    .search-box input {
       flex: 1;
       padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 12.5px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
       background: #fff;
-      color: var(--text);
-      outline: none;
     }
-    .search-input:focus { border-color: var(--teal); }
-    .search-btn {
-      padding: 0 14px;
+    .search-box button {
+      padding: 10px 14px;
       border: none;
-      border-radius: 12px;
-      background: var(--teal);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 800;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
       cursor: pointer;
     }
-
-    /* Product Cards */
-    .prod-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .prod-name { font-size: 14px; font-weight: 800; color: var(--navy); }
-    .prod-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
-    .offer-badge {
+    .list {
+      padding: 0 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-name { font-weight: 700; font-size: 15px; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 11px;
+      font-weight: 700;
       padding: 3px 8px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 800;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
+      border-radius: 999px;
       white-space: nowrap;
     }
-    .home-badge {
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 800;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #7dd3fc;
-      white-space: nowrap;
-    }
-    .prod-controls {
+    .variants {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin-top: 10px;
       align-items: center;
-      margin: 10px 0;
     }
-    .brand-select {
-      padding: 5px 8px;
+    .variants select, .chip {
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .price { font-weight: 700; font-size: 15px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty button {
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .pack-pill {
-      padding: 5px 10px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .pack-pill.active {
-      background: var(--navy);
-      color: var(--gold-light);
-      border-color: var(--navy);
-    }
-    .prod-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px dashed var(--border);
-      padding-top: 9px;
-    }
-    .price-text { font-size: 16px; font-weight: 900; color: var(--teal); }
-    .price-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 99px;
-    }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--navy);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .qty-val { font-size: 13px; font-weight: 900; min-width: 18px; text-align: center; }
-
-    /* Compact Floating Bottom Summary Bar */
-    .summary-bar {
-      position: absolute;
-      left: 12px;
-      right: 68px;
-      bottom: 14px;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 10px 24px rgba(10, 25, 47, 0.35);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      z-index: 25;
-    }
-    .sum-label { font-size: 9.5px; color: #cbd5e1; font-weight: 600; }
-    .sum-val { font-size: 15.5px; font-weight: 900; color: var(--gold-light); line-height: 1.15; }
-    .share-pill {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 99px;
-      background: linear-gradient(135deg, #f3d678 0%, var(--gold) 100%);
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Floating Side Circle Menu FAB */
-    .fab-menu {
-      position: absolute;
-      right: 12px;
-      bottom: 14px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: var(--navy);
-      color: var(--gold-light);
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(10, 25, 47, 0.4);
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Side Slide-Over Drawer */
-    .drawer-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 25, 47, 0.55);
-      display: none;
-      justify-content: flex-end;
-      z-index: 50;
-    }
-    .drawer-overlay.open { display: flex; }
-    .drawer {
-      width: 268px;
-      height: 100%;
       background: #fff;
-      display: flex;
-      flex-direction: column;
-      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.25);
-    }
-    .drawer-head {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-      color: #fff;
-      padding: 20px 16px;
-    }
-    .drawer-list { flex: 1; overflow-y: auto; padding: 10px; }
-    .drawer-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--navy);
-      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      text-align: left;
-      margin-bottom: 4px;
     }
-    .drawer-item:hover, .drawer-item.active { background: #e6f4f7; color: var(--teal); }
-    .drawer-foot {
+    .estimate-bar {
+      position: sticky;
+      bottom: 10px;
+      margin: 0 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border-radius: 16px;
       padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Modal */
-    .modal-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 25, 47, 0.62);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 60;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-sheet {
-      width: 100%;
-      max-height: 84%;
-      background: #fff;
-      border-radius: 22px 22px 0 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-head {
-      padding: 14px 16px;
-      background: var(--navy);
-      color: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
-    .modal-close {
-      background: rgba(255, 255, 255, 0.15);
+    .share-btn {
+      background: #f59e0b;
+      color: #0f172a;
       border: none;
-      color: #fff;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: 900;
     }
-    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
-    .modal-foot {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      background: #f8fafc;
-    }
-
-    /* Forms & Tables */
-    .form-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 8px 0 4px;
-    }
-    .form-input, .form-textarea, .form-select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
-    }
-    .table-wrap { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
-    .table-wrap th, .table-wrap td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    .table-wrap th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
-
-    /* Progress Bar */
-    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 6px 0; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 99px; }
-
-    /* Social Grid */
-    .social-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
-    .soc-btn {
-      padding: 9px 4px;
-      border-radius: 10px;
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      text-align: center;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.2;
-    }
-    .soc-yt { background: #dc2626; }
-    .soc-ig { background: #db2777; }
-    .soc-fb { background: #2563eb; }
-    .soc-tg { background: #0284c7; }
-    .soc-wa { background: #16a34a; }
-
-    /* Channel Tabs */
-    .channel-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-    .ch-tab {
-      padding: 8px 4px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--navy);
-    }
-    .ch-tab.active.wa { background: #dcfce7; border-color: #16a34a; color: #166534; }
-    .ch-tab.active.sms { background: #e0f2fe; border-color: #0284c7; color: #075985; }
-    .ch-tab.active.email { background: #fef3c7; border-color: #d97706; color: #92400e; }
-
-    /* Toast */
-    .toast {
-      position: absolute;
-      left: 50%;
-      top: 66px;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: var(--gold-light);
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 800;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-      display: none;
-      z-index: 80;
-      white-space: nowrap;
-    }
-    .toast.show { display: block; }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .status-pill.active { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .status-pill.blocked { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
   </style>
 </head>
 <body>
-  <div class="phone-frame" id="phoneFrame">
-    <!-- Toast Notification -->
-    <div id="toast" class="toast"></div>
-
-    <!-- =========================
-         SCREEN 1: SPLASH SCREEN
-         ========================= -->
-    <section id="screen-splash" class="screen splash-screen active">
-      <div class="splash-glow"></div>
-      <div style="width:100%;">
-        <div class="splash-logo-wrap" aria-label="YSKPN Logo">
-          <!-- Crisp Inline SVG Circular Emblem -->
-          <svg viewBox="0 0 120 120" width="106" height="106" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="yskGradLg" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#0a192f" />
-                <stop offset="100%" stop-color="#0f766e" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#0a192f" stroke-width="6" />
-            <circle cx="60" cy="60" r="46" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-dasharray="4 3" />
-            <path d="M26 76 L50 52 L64 64 L92 32" fill="none" stroke="url(#yskGradLg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-            <polygon points="96,27 79,30 92,43" fill="#0f766e" />
-            <path d="M38 36 L58 60 L38 60 Z" fill="#0a192f" opacity="0.22" />
-            <text x="60" y="96" text-anchor="middle" font-size="16" font-weight="900" fill="#d4af37" letter-spacing="2">YSKPN</text>
-          </svg>
-        </div>
-        <h1 class="splash-title">YESKPN<span>.in</span></h1>
-        <p class="splash-sub">Smart Business &amp; Grocery Portal</p>
-        <span class="splash-badge">YESKPN.in • 2026</span>
-      </div>
-
-      <!-- 2x2 Glassmorphic Feature Grid -->
-      <div class="splash-grid">
-        <div class="splash-feat">
-          <div class="splash-feat-icon">🏠</div>
-          <div class="splash-feat-title">Home &amp; Kirana Mode</div>
-          <div class="splash-feat-sub">With or without ₹ rates</div>
-        </div>
-        <div class="splash-feat">
-          <div class="splash-feat-icon">🌐</div>
-          <div class="splash-feat-title">10 Indian Languages</div>
-          <div class="splash-feat-sub">Instant full UI switch</div>
-        </div>
-        <div class="splash-feat">
-          <div class="splash-feat-icon">🔄</div>
-          <div class="splash-feat-title">Offline &amp; Online Sync</div>
-          <div class="splash-feat-sub">3-month saved history</div>
-        </div>
-        <div class="splash-feat">
-          <div class="splash-feat-icon">🔐</div>
-          <div class="splash-feat-title">Secure Device Lock</div>
-          <div class="splash-feat-sub">Admin protected access</div>
-        </div>
-      </div>
-
-      <div style="width:100%;">
-        <button id="btnGetStarted" type="button" class="btn-gold">Get Started</button>
-        <p style="font-size:10.5px;color:#cbd5e1;margin-top:10px;">© 2026 YESKPN.in</p>
-      </div>
-    </section>
-
-    <!-- =========================
-         SCREEN 2: LANGUAGE SELECT
-         ========================= -->
-    <section id="screen-lang" class="screen">
-      <div class="onboard-header">
-        <h2>Choose Your Language</h2>
-        <p>अपनी पसंदीदा भाषा चुनें (10 Languages)</p>
-      </div>
-      <div class="onboard-body">
-        <div id="langGrid" class="lang-grid"></div>
-      </div>
-      <div class="onboard-foot">
-        <button id="btnLangNext" type="button" class="btn-primary">Continue →</button>
-      </div>
-    </section>
-
-    <!-- =========================
-         SCREEN 3: PERMISSIONS
-         ========================= -->
-    <section id="screen-perm" class="screen">
-      <div class="onboard-header">
-        <h2 id="permHeadTitle">App Permissions</h2>
-        <p id="permHeadSub">Configure access for smooth experience</p>
-      </div>
-      <div class="onboard-body" id="permBody"></div>
-      <div class="onboard-foot">
-        <button id="btnPermContinue" type="button" class="btn-gold">Continue to App</button>
-      </div>
-    </section>
-
-    <!-- =========================
-         SCREEN 4: MAIN APP
-         ========================= -->
-    <section id="screen-app" class="screen">
-      <header class="app-header">
-        <div class="hdr-left">
-          <button id="btnBack" type="button" class="hdr-back" aria-label="Back">←</button>
-          <div class="hdr-logo">
-            <svg viewBox="0 0 120 120" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="54" fill="#fff" stroke="#0a192f" stroke-width="8" />
-              <path d="M26 76 L50 52 L64 64 L92 32" fill="none" stroke="#0f766e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <polygon points="96,27 77,30 92,45" fill="#0a192f" />
-              <text x="60" y="99" text-anchor="middle" font-size="18" font-weight="900" fill="#d4af37">YSKPN</text>
-            </svg>
-          </div>
-          <div>
-            <div class="hdr-title">YESKPN<span>.in</span></div>
-            <div class="hdr-sub" id="hdrPageLabel">Products</div>
-          </div>
-        </div>
-        <div class="hdr-right">
-          <button id="btnCatalog" type="button" class="hdr-icon-btn" title="Quick Catalog List">📋</button>
-        </div>
-      </header>
-
-      <main id="appContent" class="app-content"></main>
-
-      <!-- Compact Floating Bottom Summary Bar -->
-      <div class="summary-bar" id="summaryBar">
+  <div class="phone-frame">
+    <header>
+      <div class="brand">
+        <img src="./logo-192.png" alt="YESKPN Logo" />
         <div>
-          <div class="sum-label" id="sumLabel">Total Estimate</div>
-          <div class="sum-val" id="sumVal">₹0</div>
+          <div class="brand-title">YESKPN.in</div>
+          <div class="brand-sub" id="subTitle">Products</div>
         </div>
-        <button id="btnShareOpen" type="button" class="share-pill">Share ↗</button>
       </div>
+      <button class="lang-btn" id="langToggle" type="button">हिंदी</button>
+    </header>
 
-      <!-- Floating Side Circle Menu Button -->
-      <button id="btnMenuOpen" type="button" class="fab-menu" aria-label="Menu">☰</button>
-    </section>
-
-    <!-- Slide-Over Side Drawer -->
-    <div id="drawerOverlay" class="drawer-overlay">
-      <div class="drawer">
-        <div class="drawer-head">
-          <div style="font-size:17px;font-weight:900;">YESKPN<span style="color:#f3d678;">.in</span></div>
-          <div style="font-size:11px;color:#cbd5e1;margin-top:2px;" id="drawerUserLabel">Customer • 2026 Edition</div>
-        </div>
-        <div class="drawer-list" id="drawerList"></div>
-        <div class="drawer-foot">Powered by <strong>yeskpn.in</strong> • v2026</div>
-      </div>
+    <div class="mode-switch">
+      <button class="mode-btn" id="homeModeBtn" type="button">Home Mode</button>
+      <button class="mode-btn active" id="kiranaModeBtn" type="button">Kirana Mode</button>
     </div>
 
-    <!-- Reusable Bottom Sheet Modal -->
-    <div id="modalOverlay" class="modal-overlay">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <span id="modalTitle">Modal</span>
-          <button id="modalClose" type="button" class="modal-close">×</button>
-        </div>
-        <div id="modalBody" class="modal-body"></div>
-        <div id="modalFoot" class="modal-foot"></div>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search item (Hindi / English)..." />
+      <button id="searchBtn" type="button">Search</button>
+    </div>
+
+    <div class="list" id="productList"></div>
+
+    <div class="estimate-bar">
+      <div>
+        <div class="sub" style="color:#cbd5e1" id="estLabel">Total Estimate</div>
+        <div class="price" id="totalAmount">₹0</div>
       </div>
+      <button class="share-btn" id="shareBtn" type="button">Share</button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 10 INDIAN LANGUAGES DICTIONARY
-    // =========================================================================
-    const LANGUAGES = [
-      { code: 'en', native: 'English', en: 'English' },
-      { code: 'hi', native: 'हिन्दी', en: 'Hindi' },
-      { code: 'mr', native: 'मराठी', en: 'Marathi' },
-      { code: 'gu', native: 'ગુજરાતી', en: 'Gujarati' },
-      { code: 'bn', native: 'বাংলা', en: 'Bengali' },
-      { code: 'ta', native: 'தமிழ்', en: 'Tamil' },
-      { code: 'te', native: 'తెలుగు', en: 'Telugu' },
-      { code: 'kn', native: 'ಕನ್ನಡ', en: 'Kannada' },
-      { code: 'ml', native: 'മലയാളം', en: 'Malayalam' },
-      { code: 'pa', native: 'ਪੰਜਾਬੀ', en: 'Punjabi' }
+    const PRODUCTS = [
+      {
+        id: 'apples',
+        en: 'Apples (Organic)',
+        hi: 'सेब (ऑर्गेनिक)',
+        metaEn: 'Fruits • Farm Fresh',
+        metaHi: 'फल • फ़ार्म फ़्रेश',
+        badgeEn: '5% Off',
+        badgeHi: '5% छूट',
+        brands: ['Farm Fresh', 'Himalayan'],
+        packs: [
+          { label: '500g', price: 90 },
+          { label: '1kg', price: 170 },
+          { label: '2kg', price: 330 }
+        ],
+        defaultPack: 1,
+        defaultQty: 1
+      },
+      {
+        id: 'atta',
+        en: 'Wheat Atta',
+        hi: 'गेहूँ का आटा',
+        metaEn: 'Grains • Aashirvaad',
+        metaHi: 'अनाज • आशीर्वाद',
+        badgeEn: 'Best Rate',
+        badgeHi: 'बेस्ट रेट',
+        brands: ['Aashirvaad', 'Fortune'],
+        packs: [
+          { label: '2kg', price: 98 },
+          { label: '5kg', price: 230 },
+          { label: '10kg', price: 450 }
+        ],
+        defaultPack: 1,
+        defaultQty: 1
+      },
+      {
+        id: 'dal',
+        en: 'Toor Dal',
+        hi: 'तुअर दाल',
+        metaEn: 'Pulses • Tata Sampann',
+        metaHi: 'दालें • टाटा संपन्न',
+        badgeEn: 'Fresh Stock',
+        badgeHi: 'नया स्टॉक',
+        brands: ['Tata Sampann', 'Local'],
+        packs: [
+          { label: '500g', price: 85 },
+          { label: '1kg', price: 162 },
+          { label: '2kg', price: 318 }
+        ],
+        defaultPack: 1,
+        defaultQty: 1
+      },
+      {
+        id: 'oil',
+        en: 'Mustard Oil',
+        hi: 'सरसों का तेल',
+        metaEn: 'Oil • Fortune',
+        metaHi: 'तेल • फ़ॉर्च्यून',
+        badgeEn: '₹10 Off',
+        badgeHi: '₹10 छूट',
+        brands: ['Fortune', 'Engine'],
+        packs: [
+          { label: '500ml', price: 92 },
+          { label: '1L', price: 180 }
+        ],
+        defaultPack: 1,
+        defaultQty: 1
+      }
     ];
 
-    const UI = {
-      en: {
-        products: 'Products', history: 'History', budget: 'Budget', settings: 'Settings',
-        help: 'Help & Support', terms: 'Terms & Conditions', privacy: 'Privacy Policy',
-        replay: 'Replay Welcome Screen', homeMode: 'Home Mode', kiranaMode: 'Kirana Mode',
-        searchPh: 'Search item (Hindi / English)...', searchBtn: 'Search',
-        total: 'Total Estimate', items: 'Selected Items', share: 'Share ↗',
-        permTitle: 'App Permissions', permSub: 'Allow or deny access before starting',
-        continueApp: 'Continue to App', allow: 'Allow', deny: "Don't Allow"
-      },
-      hi: {
-        products: 'सामान लिस्ट', history: 'हिस्ट्री', budget: 'बजट', settings: 'सेटिंग्स',
-        help: 'सहायता व सपोर्ट', terms: 'नियम व शर्तें', privacy: 'गोपनीयता नीति',
-        replay: 'वेलकम स्क्रीन फिर देखें', homeMode: 'घर मोड', kiranaMode: 'किराना मोड',
-        searchPh: 'सामान खोजें (हिंदी / English)...', searchBtn: 'खोजें',
-        total: 'कुल अनुमान', items: 'चुने गए आइटम', share: 'शेयर ↗',
-        permTitle: 'ऐप अनुमतियाँ', permSub: 'शुरू करने से पहले अनुमति चुनें',
-        continueApp: 'ऐप शुरू करें', allow: 'अनुमति दें', deny: 'मना करें'
-      },
-      mr: {
-        products: 'वस्तू यादी', history: 'इतिहास', budget: 'बजेट', settings: 'सेटिंग्ज',
-        help: 'मदत व सपोर्ट', terms: 'अटी व शर्ती', privacy: 'गोपनीयता धोरण',
-        replay: 'वेलकम स्क्रीन पहा', homeMode: 'घर मोड', kiranaMode: 'किराणा मोड',
-        searchPh: 'वस्तू शोधा...', searchBtn: 'शोधा',
-        total: 'एकूण खर्च', items: 'निवडलेल्या वस्तू', share: 'शेअर ↗',
-        permTitle: 'अॅप परवानग्या', permSub: 'सुरू करण्यापूर्वी परवानगी निवडा',
-        continueApp: 'अॅपमध्ये जा', allow: 'परवानगी द्या', deny: 'नाकारा'
-      },
-      gu: {
-        products: 'વસ્તુ યાદી', history: 'હિસ્ટ્રી', budget: 'બજેટ', settings: 'સેટિંગ્સ',
-        help: 'મદદ અને સપોર્ટ', terms: 'નિયમો અને શરતો', privacy: 'પ્રાઈવસી પોલિસી',
-        replay: 'વેલકમ સ્ક્રીન જુઓ', homeMode: 'ઘર મોડ', kiranaMode: 'કિરાણા મોડ',
-        searchPh: 'વસ્તુ શોધો...', searchBtn: 'શોધો',
-        total: 'કુલ અંદાજ', items: 'પસંદ કરેલ વસ્તુઓ', share: 'શેર ↗',
-        permTitle: 'એપ પરવાનગીઓ', permSub: 'શરૂ કરતા પહેલા પરવાનગી પસંદ કરો',
-        continueApp: 'એપ શરૂ કરો', allow: 'મંજૂરી આપો', deny: 'નકારો'
-      },
-      bn: {
-        products: 'পণ্য তালিকা', history: 'হিস্ট্রি', budget: 'বাজেট', settings: 'সেটিংস',
-        help: 'সহায়তা ও সাপোর্ট', terms: 'শর্তাবলী', privacy: 'গোপনীয়তা নীতি',
-        replay: 'ওয়েলকাম স্ক্রিন', homeMode: 'হোম মোড', kiranaMode: 'কিরানা মোড',
-        searchPh: 'পণ্য খুঁজুন...', searchBtn: 'খুঁজুন',
-        total: 'মোট আনুমানিক', items: 'নির্বাচিত পণ্য', share: 'শেয়ার ↗',
-        permTitle: 'অ্যাপ অনুমতি', permSub: 'শুরু করার আগে অনুমতি দিন',
-        continueApp: 'অ্যাপে যান', allow: 'অনুমতি দিন', deny: 'না'
-      },
-      ta: {
-        products: 'பொருட்கள்', history: 'வரலாறு', budget: 'பட்ஜெட்', settings: 'அமைப்புகள்',
-        help: 'உதவி & ஆதரவு', terms: 'விதிமுறைகள்', privacy: 'தனியுரிமைக் கொள்கை',
-        replay: 'வரவேற்பு திரை', homeMode: 'வீடு முறை', kiranaMode: 'கிரானா முறை',
-        searchPh: 'பொருள் தேடுக...', searchBtn: 'தேடு',
-        total: 'மொத்தம்', items: 'தேர்ந்தெடுத்தவை', share: 'பகிர் ↗',
-        permTitle: 'செயலி அனுமதிகள்', permSub: 'தொடங்கும் முன் அனுமதி தேர்வு செய்க',
-        continueApp: 'செயலிக்குச் செல்', allow: 'அனுமதி', deny: 'மறு'
-      },
-      te: {
-        products: 'వస్తువులు', history: 'చరిత్ర', budget: 'బడ్జెట్', settings: 'సెట్టింగ్స్',
-        help: 'సహాయం', terms: 'నిబంధనలు', privacy: 'గోప్యతా విధానం',
-        replay: 'స్వాగత స్క్రీన్', homeMode: 'హోమ్ మోడ్', kiranaMode: 'కిరాణా మోడ్',
-        searchPh: 'వస్తువు వెతకండి...', searchBtn: 'వెతుకు',
-        total: 'మొత్తం', items: 'ఎంపిక చేసినవి', share: 'షేర్ ↗',
-        permTitle: 'యాప్ అనుమతులు', permSub: 'ప్రారంభించే ముందు అనుమతి ఎంచుకోండి',
-        continueApp: 'యాప్‌లోకి వెళ్ళండి', allow: 'అనుమతి', deny: 'వద్దు'
-      },
-      kn: {
-        products: 'ವಸ್ತುಗಳು', history: 'ಇತಿಹಾಸ', budget: 'ಬಜೆಟ್', settings: 'ಸೆಟ್ಟಿಂಗ್ಸ್',
-        help: 'ಸಹಾಯ', terms: 'ನಿಯಮಗಳು', privacy: 'ಗೌಪ್ಯತಾ ನೀತಿ',
-        replay: 'ಸ್ವಾಗತ ಪರದೆ', homeMode: 'ಹೋಮ್ ಮೋಡ್', kiranaMode: 'ಕಿರಾಣಾ ಮೋಡ್',
-        searchPh: 'ವಸ್ತು ಹುಡುಕಿ...', searchBtn: 'ಹುಡುಕಿ',
-        total: 'ಒಟ್ಟು', items: 'ಆಯ್ಕೆ ಮಾಡಿದವು', share: 'ಹಂಚಿ ↗',
-        permTitle: 'ಅಪ್ಲಿಕೇಶನ್ ಅನುಮತಿಗಳು', permSub: 'ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಅನುಮತಿ ನೀಡಿ',
-        continueApp: 'ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಿರಿ', allow: 'ಅನುಮತಿಸಿ', deny: 'ನಿರಾಕರಿಸಿ'
-      },
-      ml: {
-        products: 'സാധനങ്ങൾ', history: 'ചരിത്രം', budget: 'ബജറ്റ്', settings: 'ക്രമീകരണങ്ങൾ',
-        help: 'സഹായം', terms: 'നിബന്ധനകൾ', privacy: 'സ്വകാര്യതാ നയം',
-        replay: 'സ്വാഗത സ്ക്രീൻ', homeMode: 'ഹോം മോഡ്', kiranaMode: 'കിരാന മോഡ്',
-        searchPh: 'സാധനം തിരയുക...', searchBtn: 'തിരയുക',
-        total: 'ആകെ', items: 'തിരഞ്ഞെടുത്തവ', share: 'പങ്കിടുക ↗',
-        permTitle: 'അനുമതികൾ', permSub: 'തുടങ്ങുന്നതിന് മുമ്പ് തിരഞ്ഞെടുക്കുക',
-        continueApp: 'ആപ്പ് തുറക്കുക', allow: 'അനുവദിക്കുക', deny: 'നിരസിക്കുക'
-      },
-      pa: {
-        products: 'ਸਾਮਾਨ ਸੂਚੀ', history: 'ਹਿਸਟਰੀ', budget: 'ਬਜਟ', settings: 'ਸੈਟਿੰਗਜ਼',
-        help: 'ਮਦਦ ਅਤੇ ਸਪੋਰਟ', terms: 'ਨਿਯਮ ਤੇ ਸ਼ਰਤਾਂ', privacy: 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ',
-        replay: 'ਵੈਲਕਮ ਸਕਰੀਨ', homeMode: 'ਘਰ ਮੋਡ', kiranaMode: 'ਕਿਰਾਣਾ ਮੋਡ',
-        searchPh: 'ਸਾਮਾਨ ਲੱਭੋ...', searchBtn: 'ਲੱਭੋ',
-        total: 'ਕੁੱਲ ਰਕਮ', items: 'ਚੁਣੇ ਸਾਮਾਨ', share: 'ਸ਼ੇਅਰ ↗',
-        permTitle: 'ਐਪ ਅਨੁਮਤੀਆਂ', permSub: 'ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਚੁਣੋ',
-        continueApp: 'ਐਪ ਖੋਲ੍ਹੋ', allow: 'ਮਨਜ਼ੂਰ', deny: 'ਨਾ'
-      }
-    };
-
-    // =========================================================================
-    // APP STATE
-    // =========================================================================
     const state = {
       lang: 'en',
-      page: 'products',
-      historyStack: [],
-      appMode: 'home', // 'home' or 'kirana'
-      isOnline: true,
-      adminBlocked: false,
-      deviceId: 'YSK-DEV-8492',
-      planType: 'monthly',
-      deviceCount: 1,
-      budgetLimit: 3000,
-      selectedMonth: 'Dec 2026',
-      searchQuery: '',
-      shareChannel: 'whatsapp',
-      screenshotUrl: '',
-      permissions: { location: true, notifications: true, storage: true },
-      profile: {
-        name: 'YESKPN Customer',
-        mobile: '9131413962',
-        address: 'Indore, Madhya Pradesh'
-      },
-      social: {
-        youtube: 'https://www.youtube.com/@SkpnDigital',
-        instagram: 'https://www.instagram.com/skpnvlogs',
-        facebook: 'https://www.facebook.com/skpnvlogs',
-        telegram: 'https://t.me/skpnvlogs',
-        whatsapp: 'https://chat.whatsapp.com/Hz1RPmZjWutGeguf3kCyxq'
-      },
-      products: [
-        { id: 'p1', nameEn: 'Apples (Organic)', nameHi: 'सेब', cat: 'Fruits', brands: ['Farm Fresh', 'Kashmir Select'], selectedBrand: 'Farm Fresh', packs: { '500g': 90, '1kg': 170, '2kg': 330 }, selectedPack: '1kg', offer: '5% Off', qty: 1 },
-        { id: 'p2', nameEn: 'Wheat Atta', nameHi: 'गेहूं आटा', cat: 'Grains', brands: ['Aashirvaad', 'Pillsbury', 'Local Chakki'], selectedBrand: 'Aashirvaad', packs: { '2kg': 96, '5kg': 230, '10kg': 445 }, selectedPack: '5kg', offer: 'Best Rate', qty: 1 },
-        { id: 'p3', nameEn: 'Toor Dal', nameHi: 'तुअर दाल', cat: 'Pulses', brands: ['Tata Sampann', 'Fortune'], selectedBrand: 'Tata Sampann', packs: { '500g': 85, '1kg': 162, '2kg': 318 }, selectedPack: '1kg', offer: 'Fresh Stock', qty: 1 },
-        { id: 'p4', nameEn: 'Mustard Oil', nameHi: 'सरसों तेल', cat: 'Oil', brands: ['Fortune', 'Dhara'], selectedBrand: 'Fortune', packs: { '500ml': 84, '1L': 162, '5L': 785 }, selectedPack: '1L', offer: '₹10 Off', qty: 0 },
-        { id: 'p5', nameEn: 'Basmati Rice', nameHi: 'बासमती चावल', cat: 'Grains', brands: ['India Gate', 'Daawat'], selectedBrand: 'India Gate', packs: { '1kg': 115, '5kg': 540 }, selectedPack: '1kg', offer: 'Premium', qty: 0 },
-        { id: 'p6', nameEn: 'Parle-G Biscuit', nameHi: 'पारले-जी बिस्किट', cat: 'Snacks', brands: ['Parle', 'Britannia'], selectedBrand: 'Parle', packs: { 'Pack': 10, 'Family': 50, 'Box': 120 }, selectedPack: 'Family', offer: '4+1 Free', qty: 2 },
-        { id: 'p7', nameEn: 'Fresh Milk', nameHi: 'दूध', cat: 'Dairy', brands: ['Amul Gold', 'Sanchi'], selectedBrand: 'Amul Gold', packs: { '500ml': 34, '1L': 66 }, selectedPack: '1L', offer: 'Daily', qty: 0 },
-        { id: 'p8', nameEn: 'Bath Soap', nameHi: 'नहाने का साबुन', cat: 'Personal', brands: ['Lux', 'Santoor', 'Dove'], selectedBrand: 'Santoor', packs: { '1 pc': 35, '4+1 Pack': 140 }, selectedPack: '4+1 Pack', offer: '4+1 Free', qty: 0 }
-      ],
-      historyData: {
-        'Oct 2026': [
-          { item: 'Wheat Atta (5kg)', prev: 215, curr: 220, trend: 'up' },
-          { item: 'Toor Dal (1kg)', prev: 150, curr: 156, trend: 'up' },
-          { item: 'Mustard Oil (1L)', prev: 168, curr: 160, trend: 'down' },
-          { item: 'Basmati Rice (1kg)', prev: 110, curr: 110, trend: 'flat' }
-        ],
-        'Nov 2026': [
-          { item: 'Wheat Atta (5kg)', prev: 220, curr: 225, trend: 'up' },
-          { item: 'Toor Dal (1kg)', prev: 156, curr: 160, trend: 'up' },
-          { item: 'Mustard Oil (1L)', prev: 160, curr: 158, trend: 'down' },
-          { item: 'Parle-G Family', prev: 50, curr: 50, trend: 'flat' }
-        ],
-        'Dec 2026': [
-          { item: 'Wheat Atta (5kg)', prev: 225, curr: 230, trend: 'up' },
-          { item: 'Toor Dal (1kg)', prev: 160, curr: 162, trend: 'up' },
-          { item: 'Mustard Oil (1L)', prev: 158, curr: 162, trend: 'up' },
-          { item: 'Apples (1kg)', prev: 180, curr: 170, trend: 'down' }
-        ]
-      }
+      mode: 'kirana',
+      query: '',
+      items: Object.fromEntries(
+        PRODUCTS.map((p) => [
+          p.id,
+          { brand: p.brands[0], packIndex: p.defaultPack, qty: p.defaultQty }
+        ])
+      )
     };
 
-    // Helpers
-    function t(key) {
-      return (UI[state.lang] && UI[state.lang][key]) || UI.en[key] || key;
-    }
+    const productListEl = document.getElementById('productList');
+    const totalAmountEl = document.getElementById('totalAmount');
+    const searchInputEl = document.getElementById('searchInput');
+    const langToggleEl = document.getElementById('langToggle');
+    const homeModeBtn = document.getElementById('homeModeBtn');
+    const kiranaModeBtn = document.getElementById('kiranaModeBtn');
 
-    function itemName(p) {
-      return state.lang === 'en' ? p.nameEn : `${p.nameHi} (${p.nameEn})`;
-    }
+    function render() {
+      const isHi = state.lang === 'hi';
+      document.body.classList.toggle('kirana-mode', state.mode === 'kirana');
+      homeModeBtn.classList.toggle('active', state.mode === 'home');
+      kiranaModeBtn.classList.toggle('active', state.mode === 'kirana');
 
-    function unitPrice(p) {
-      return p.packs[p.selectedPack] || 0;
-    }
+      document.getElementById('subTitle').textContent = isHi ? 'उत्पाद सूची' : 'Products';
+      langToggleEl.textContent = isHi ? 'English' : 'हिंदी';
+      homeModeBtn.textContent = isHi ? 'होम मोड' : 'Home Mode';
+      kiranaModeBtn.textContent = isHi ? 'किराना मोड' : 'Kirana Mode';
+      searchInputEl.placeholder = isHi ? 'सामान खोजें (हिंदी / इंग्लिश)...' : 'Search item (Hindi / English)...';
+      document.getElementById('searchBtn').textContent = isHi ? 'खोजें' : 'Search';
+      document.getElementById('estLabel').textContent = isHi ? 'कुल अनुमान' : 'Total Estimate';
+      document.getElementById('shareBtn').textContent = isHi ? 'शेयर' : 'Share';
 
-    function getTotals() {
-      let spend = 0;
-      let count = 0;
-      state.products.forEach(p => {
-        if (p.qty > 0) {
-          spend += unitPrice(p) * p.qty;
-          count += p.qty;
-        }
-      });
-      return { spend, count };
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(id);
-      if (target) target.classList.add('active');
-    }
-
-    function navigateTo(pageName) {
-      if (state.page !== pageName) {
-        state.historyStack.push(state.page);
-        state.page = pageName;
-      }
-      document.getElementById('drawerOverlay').classList.remove('open');
-      renderApp();
-    }
-
-    function navigateBack() {
-      if (state.historyStack.length > 0) {
-        state.page = state.historyStack.pop();
-      } else {
-        state.page = 'products';
-      }
-      renderApp();
-    }
-
-    // =========================================================================
-    // ONBOARDING: LANGUAGE & PERMISSIONS
-    // =========================================================================
-    function renderLanguageGrid() {
-      const grid = document.getElementById('langGrid');
-      grid.innerHTML = LANGUAGES.map(l => `
-        <button type="button" class="lang-card ${state.lang === l.code ? 'active' : ''}" data-lang="${l.code}">
-          <div class="lang-native">${l.native}</div>
-          <div class="lang-en">${l.en}</div>
-        </button>
-      `).join('');
-      grid.querySelectorAll('[data-lang]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.lang = btn.dataset.lang;
-          renderLanguageGrid();
-          showToast(`Language: ${btn.querySelector('.lang-native').textContent}`);
-        });
-      });
-    }
-
-    function renderPermissions() {
-      document.getElementById('permHeadTitle').textContent = t('permTitle');
-      document.getElementById('permHeadSub').textContent = t('permSub');
-      document.getElementById('btnPermContinue').textContent = t('continueApp');
-
-      const items = [
-        { key: 'location', icon: '📍', title: 'Location Access', desc: 'Used for approximate area/city verification (Indore, MP) and delivery tracking.' },
-        { key: 'notifications', icon: '🔔', title: 'Notifications', desc: 'Receive rate updates, offers (4+1 Free), and subscription reminders.' },
-        { key: 'storage', icon: '💾', title: 'Offline Storage', desc: 'Save your monthly grocery lists and 3-month history safely without internet.' }
-      ];
-
-      const body = document.getElementById('permBody');
-      body.innerHTML = items.map(it => `
-        <div class="perm-card">
-          <div class="perm-top">
-            <div class="perm-icon">${it.icon}</div>
-            <div>
-              <div class="perm-title">${it.title}</div>
-              <div class="perm-desc">${it.desc}</div>
-            </div>
-          </div>
-          <div class="perm-actions">
-            <button type="button" class="perm-btn allow ${state.permissions[it.key] ? 'active' : ''}" data-pk="${it.key}" data-pv="true">${t('allow')}</button>
-            <button type="button" class="perm-btn deny ${!state.permissions[it.key] ? 'active' : ''}" data-pk="${it.key}" data-pv="false">${t('deny')}</button>
-          </div>
-        </div>
-      `).join('');
-
-      body.querySelectorAll('[data-pk]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.permissions[btn.dataset.pk] = btn.dataset.pv === 'true';
-          renderPermissions();
-        });
-      });
-    }
-
-    // =========================================================================
-    // DRAWER & SUMMARY BAR
-    // =========================================================================
-    function renderDrawer() {
-      const items = [
-        { id: 'products', icon: '🛒', label: t('products') },
-        { id: 'history', icon: '📅', label: t('history') },
-        { id: 'budget', icon: '💰', label: t('budget') },
-        { id: 'settings', icon: '⚙️', label: t('settings') },
-        { id: 'help', icon: '💬', label: t('help') },
-        { id: 'terms', icon: '📜', label: t('terms') },
-        { id: 'privacy', icon: '🛡️', label: t('privacy') }
-      ];
-      document.getElementById('drawerUserLabel').textContent = `${state.profile.name} • ${state.deviceId}`;
-      const list = document.getElementById('drawerList');
-      list.innerHTML = items.map(it => `
-        <button type="button" class="drawer-item ${state.page === it.id ? 'active' : ''}" data-nav="${it.id}">
-          <span>${it.icon}</span><span>${it.label}</span>
-        </button>
-      `).join('') + `
-        <hr style="border:none;border-top:1px solid #e2e8f0;margin:10px 0;" />
-        <button type="button" class="drawer-item" id="btnReplaySplash">
-          <span>✨</span><span>${t('replay')}</span>
-        </button>
-      `;
-
-      list.querySelectorAll('[data-nav]').forEach(btn => {
-        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
-      });
-      document.getElementById('btnReplaySplash').addEventListener('click', () => {
-        document.getElementById('drawerOverlay').classList.remove('open');
-        showScreen('screen-splash');
-      });
-    }
-
-    function updateSummaryBar() {
-      const { spend, count } = getTotals();
-      const bar = document.getElementById('summaryBar');
-      bar.style.display = state.page === 'products' ? 'flex' : 'none';
-      if (state.appMode === 'home') {
-        document.getElementById('sumLabel').textContent = t('items');
-        document.getElementById('sumVal').textContent = `${count} Items`;
-      } else {
-        document.getElementById('sumLabel').textContent = t('total');
-        document.getElementById('sumVal').textContent = `₹${spend}`;
-      }
-      document.getElementById('btnShareOpen').textContent = t('share');
-    }
-
-    // =========================================================================
-    // MAIN APP RENDERER
-    // =========================================================================
-    function renderApp() {
-      const labels = {
-        products: t('products'), history: t('history'), budget: t('budget'),
-        settings: t('settings'), help: t('help'), terms: t('terms'), privacy: t('privacy')
-      };
-      document.getElementById('hdrPageLabel').textContent = labels[state.page] || 'YESKPN.in';
-      const backBtn = document.getElementById('btnBack');
-      if (state.page !== 'products') backBtn.classList.add('visible');
-      else backBtn.classList.remove('visible');
-
-      const container = document.getElementById('appContent');
-      if (state.page === 'products') renderProducts(container);
-      else if (state.page === 'history') renderHistory(container);
-      else if (state.page === 'budget') renderBudget(container);
-      else if (state.page === 'settings') renderSettings(container);
-      else if (state.page === 'help') renderHelp(container);
-      else if (state.page === 'terms') renderTerms(container);
-      else if (state.page === 'privacy') renderPrivacy(container);
-
-      updateSummaryBar();
-      renderDrawer();
-    }
-
-    // 5. PRODUCTS PAGE
-    function renderProducts(container) {
-      const isKirana = state.appMode === 'kirana';
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = state.products.filter(p =>
+      const q = state.query.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) =>
         !q ||
-        p.nameEn.toLowerCase().includes(q) ||
-        p.nameHi.toLowerCase().includes(q) ||
-        p.selectedBrand.toLowerCase().includes(q) ||
-        p.cat.toLowerCase().includes(q)
+        p.en.toLowerCase().includes(q) ||
+        p.hi.toLowerCase().includes(q) ||
+        p.metaEn.toLowerCase().includes(q)
       );
 
-      const cardsHtml = filtered.map(p => {
-        const price = unitPrice(p);
-        const brands = p.brands.map(b => `<option value="${b}" ${p.selectedBrand === b ? 'selected' : ''}>${b}</option>`).join('');
-        const packs = Object.keys(p.packs).map(pk => `
-          <button type="button" class="pack-pill ${p.selectedPack === pk ? 'active' : ''}" data-pid="${p.id}" data-pack="${pk}">${pk}</button>
-        `).join('');
+      let total = 0;
+      productListEl.innerHTML = filtered.map((p) => {
+        const s = state.items[p.id];
+        const pack = p.packs[s.packIndex] || p.packs[0];
+        const subtotal = pack.price * s.qty;
+        total += subtotal;
+
         return `
           <div class="card">
-            <div class="prod-top">
+            <div class="card-top">
               <div>
-                <div class="prod-name">${itemName(p)}</div>
-                <div class="prod-sub">${p.cat} • ${p.selectedBrand}</div>
+                <div class="item-name">${isHi ? p.hi : p.en}</div>
+                <div class="item-meta">${isHi ? p.metaHi : p.metaEn}</div>
               </div>
-              ${isKirana
-                ? `<span class="offer-badge">${p.offer}</span>`
-                : `<span class="home-badge">No Rate on Share</span>`
-              }
+              <span class="badge">${isHi ? p.badgeHi : p.badgeEn}</span>
             </div>
-            <div class="prod-controls">
-              <select class="brand-select" data-bid="${p.id}">${brands}</select>
-              ${packs}
+            <div class="variants">
+              <select onchange="setBrand('${p.id}', this.value)">
+                ${p.brands.map((b) => `<option value="${b}" ${s.brand === b ? 'selected' : ''}>${b}</option>`).join('')}
+              </select>
+              ${p.packs.map((pk, idx) => `
+                <button type="button" class="chip ${s.packIndex === idx ? 'active' : ''}" onclick="setPack('${p.id}', ${idx})">${pk.label}</button>
+              `).join('')}
             </div>
-            <div class="prod-bottom">
+            <div class="card-bottom">
               <div>
-                ${isKirana
-                  ? `<div class="price-text">₹${price} <span class="price-sub">/ ${p.selectedPack}</span></div>
-                     ${p.qty > 0 ? `<div class="price-sub" style="color:#0f766e;">Subtotal: ₹${price * p.qty}</div>` : ''}`
-                  : `<div class="price-sub" style="font-weight:700;color:#475569;">${p.selectedPack} Pack</div>
-                     <div class="price-sub" style="color:#0284c7;">Rate hidden in Home Mode</div>`
-                }
+                <div class="price">₹${pack.price} <span class="sub">/ ${pack.label}</span></div>
+                <div class="sub">${isHi ? 'उप-योग' : 'Subtotal'}: ₹${subtotal}</div>
               </div>
-              <div class="qty-box">
-                <button type="button" class="qty-btn" data-dec="${p.id}">−</button>
-                <span class="qty-val">${p.qty}</span>
-                <button type="button" class="qty-btn" data-inc="${p.id}">+</button>
+              <div class="qty">
+                <button type="button" onclick="changeQty('${p.id}', -1)">-</button>
+                <strong>${s.qty}</strong>
+                <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
               </div>
             </div>
           </div>
         `;
-      }).join('') || `<div class="card" style="text-align:center;color:#64748b;font-size:12.5px;">No matching items found.</div>`;
+      }).join('');
 
-      container.innerHTML = `
-        <div class="mode-switch">
-          <button type="button" class="mode-btn ${!isKirana ? 'active' : ''}" id="btnHomeMode">🏠 ${t('homeMode')}</button>
-          <button type="button" class="mode-btn ${isKirana ? 'active' : ''}" id="btnKiranaMode">🏪 ${t('kiranaMode')}</button>
-        </div>
-        <div class="search-wrap">
-          <input id="searchInput" type="text" class="search-input" value="${state.searchQuery}" placeholder="${t('searchPh')}" />
-          <button id="btnSearchGo" type="button" class="search-btn">${t('searchBtn')}</button>
-        </div>
-        ${cardsHtml}
-      `;
-
-      document.getElementById('btnHomeMode').addEventListener('click', () => {
-        state.appMode = 'home';
-        renderApp();
-        showToast('Home Mode: ₹ rates hidden');
-      });
-      document.getElementById('btnKiranaMode').addEventListener('click', () => {
-        state.appMode = 'kirana';
-        renderApp();
-        showToast('Kirana Mode: ₹ rates enabled');
-      });
-
-      const sInput = document.getElementById('searchInput');
-      sInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-      });
-      document.getElementById('btnSearchGo').addEventListener('click', () => {
-        state.searchQuery = sInput.value;
-        renderProducts(container);
-      });
-
-      container.querySelectorAll('[data-bid]').forEach(sel => {
-        sel.addEventListener('change', () => {
-          const p = state.products.find(x => x.id === sel.dataset.bid);
-          if (p) { p.selectedBrand = sel.value; renderProducts(container); }
-        });
-      });
-      container.querySelectorAll('[data-pack]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = state.products.find(x => x.id === btn.dataset.pid);
-          if (p) { p.selectedPack = btn.dataset.pack; renderProducts(container); updateSummaryBar(); }
-        });
-      });
-      container.querySelectorAll('[data-inc]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = state.products.find(x => x.id === btn.dataset.inc);
-          if (p) { p.qty += 1; renderProducts(container); updateSummaryBar(); }
-        });
-      });
-      container.querySelectorAll('[data-dec]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = state.products.find(x => x.id === btn.dataset.dec);
-          if (p && p.qty > 0) { p.qty -= 1; renderProducts(container); updateSummaryBar(); }
-        });
-      });
+      totalAmountEl.textContent = `₹${total}`;
     }
 
-    // 7. HISTORY PAGE
-    function renderHistory(container) {
-      const months = Object.keys(state.historyData);
-      const rows = state.historyData[state.selectedMonth] || [];
-      container.innerHTML = `
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;color:#0a192f;margin-bottom:8px;">📅 3-Month Purchase History</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${months.map(m => `<button type="button" class="pack-pill ${state.selectedMonth === m ? 'active' : ''}" data-month="${m}">${m}</button>`).join('')}
-          </div>
-        </div>
-        <div class="card">
-          <h4 style="font-size:13px;font-weight:800;color:#0a192f;">Monthly Rate Comparison (${state.selectedMonth})</h4>
-          <table class="table-wrap">
-            <thead>
-              <tr><th>Item</th><th>Prev (₹)</th><th>Curr (₹)</th><th>Trend</th></tr>
-            </thead>
-            <tbody>
-              ${rows.map(r => {
-                const arrow = r.trend === 'up' ? '<span style="color:#e11d48;font-weight:900;">▲</span>'
-                  : r.trend === 'down' ? '<span style="color:#059669;font-weight:900;">▼</span>'
-                  : '<span style="color:#64748b;font-weight:900;">●</span>';
-                return `<tr><td>${r.item}</td><td>₹${r.prev}</td><td><strong>₹${r.curr}</strong></td><td>${arrow}</td></tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      container.querySelectorAll('[data-month]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedMonth = btn.dataset.month;
-          renderHistory(container);
-        });
-      });
-    }
+    window.setBrand = (id, brand) => { state.items[id].brand = brand; render(); };
+    window.setPack = (id, idx) => { state.items[id].packIndex = idx; render(); };
+    window.changeQty = (id, delta) => {
+      state.items[id].qty = Math.max(0, state.items[id].qty + delta);
+      render();
+    };
 
-    // 8. BUDGET PAGE
-    function renderBudget(container) {
-      const { spend } = getTotals();
-      const pct = Math.min(100, Math.round((spend / Math.max(1, state.budgetLimit)) * 100));
-      const catTotals = {};
-      state.products.forEach(p => {
-        if (p.qty > 0) catTotals[p.cat] = (catTotals[p.cat] || 0) + unitPrice(p) * p.qty;
-      });
-      const catHtml = Object.entries(catTotals).map(([c, v]) => `
-        <div style="margin-bottom:8px;">
-          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
-            <span>${c}</span><span>₹${v}</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, Math.round((v / Math.max(1, spend)) * 100))}%;"></div></div>
-        </div>
-      `).join('') || `<p style="font-size:12px;color:#64748b;">Add items to see category breakdown.</p>`;
+    homeModeBtn.addEventListener('click', () => { state.mode = 'home'; render(); });
+    kiranaModeBtn.addEventListener('click', () => { state.mode = 'kirana'; render(); });
+    langToggleEl.addEventListener('click', () => { state.lang = state.lang === 'en' ? 'hi' : 'en'; render(); });
+    document.getElementById('searchBtn').addEventListener('click', () => { state.query = searchInputEl.value; render(); });
+    searchInputEl.addEventListener('input', (e) => { state.query = e.target.value; render(); });
 
-      container.innerHTML = `
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;color:#0a192f;">💰 Monthly Budget Tracker</h3>
-          <label class="form-label">Monthly Limit (₹)</label>
-          <input id="budgetInput" type="number" class="form-input" value="${state.budgetLimit}" />
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-top:10px;">
-            <span>Current Spend: ₹${spend}</span>
-            <span>${pct}% used</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
-          <p style="font-size:11px;color:${spend > state.budgetLimit ? '#e11d48' : '#059669'};font-weight:700;">
-            ${spend > state.budgetLimit ? 'Over budget by ₹' + (spend - state.budgetLimit) : 'Remaining: ₹' + (state.budgetLimit - spend)}
-          </p>
-        </div>
-        <div class="card">
-          <h4 style="font-size:13px;font-weight:800;color:#0a192f;margin-bottom:8px;">Category Breakdown</h4>
-          ${catHtml}
-        </div>
-      `;
-      document.getElementById('budgetInput').addEventListener('change', (e) => {
-        state.budgetLimit = Math.max(100, parseInt(e.target.value || '3000', 10));
-        renderBudget(container);
-      });
-    }
-
-    // 9. SETTINGS, SECURITY & SUBSCRIPTIONS
-    function renderSettings(container) {
-      const langOpts = LANGUAGES.map(l => `<option value="${l.code}" ${state.lang === l.code ? 'selected' : ''}>${l.native} (${l.en})</option>`).join('');
-      const planPrice = state.planType === 'monthly' ? 99 * state.deviceCount : 1499 * state.deviceCount;
-      container.innerHTML = `
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;color:#0a192f;">⚙️ Language &amp; Profile</h3>
-          <label class="form-label">Select Language (10 Indian Languages)</label>
-          <select id="setLang" class="form-select">${langOpts}</select>
-          <label class="form-label">Name</label>
-          <input id="setName" class="form-input" value="${state.profile.name}" />
-          <label class="form-label">Address</label>
-          <input id="setAddr" class="form-input" value="${state.profile.address}" />
-          <button id="btnSaveProfile" type="button" class="btn-primary" style="margin-top:10px;">Save Profile</button>
-        </div>
-
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;color:#0a192f;">💳 Subscription Plans</h3>
-          <div style="display:flex;gap:6px;margin:8px 0;">
-            ${[1, 2, 3].map(n => `<button type="button" class="pack-pill ${state.deviceCount === n ? 'active' : ''}" data-dev="${n}">${n} Device${n > 1 ? 's' : ''}</button>`).join('')}
-          </div>
-          <div class="mode-switch" style="margin-top:6px;">
-            <button type="button" class="mode-btn ${state.planType === 'monthly' ? 'active' : ''}" id="btnPlanMo">Monthly (₹99/dev)</button>
-            <button type="button" class="mode-btn ${state.planType === 'life' ? 'active' : ''}" id="btnPlanLife">Lifetime (₹1,499/dev)</button>
-          </div>
-          <div style="font-size:12.5px;font-weight:800;color:#0f4c5c;text-align:center;">
-            Selected Total: ₹${planPrice} ${state.planType === 'monthly' ? '/ month' : 'one-time'}
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;color:#0a192f;margin-bottom:6px;">🔐 Device Security &amp; Admin Lock</h3>
-          <div style="font-size:11.5px;color:#475569;margin-bottom:4px;">App Device ID: <strong>${state.deviceId}</strong></div>
-          <div style="font-size:10.5px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;padding:7px;border-radius:8px;margin-bottom:8px;">
-            Per Indian privacy guidelines, a secure App Device ID is used instead of raw hardware IMEI.
-          </div>
-          <div style="font-size:11.5px;color:#475569;margin-bottom:8px;">
-            Approx. Location: <strong>${state.permissions.location ? '📍 Indore, Madhya Pradesh' : 'Disabled'}</strong>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:11.5px;font-weight:700;">Admin Status:</span>
-            <span class="status-pill ${state.adminBlocked ? 'blocked' : 'active'}">
-              ${state.adminBlocked ? '● Locked / Unpaid' : '● Active'}
-            </span>
-          </div>
-          <button id="btnToggleLock" type="button" class="btn-primary" style="background:${state.adminBlocked ? '#059669' : '#e11d48'};margin-bottom:8px;">
-            ${state.adminBlocked ? 'Simulate Unlock (Active)' : 'Simulate Admin Lock / Block'}
-          </button>
-          <button id="btnToggleSync" type="button" class="btn-primary" style="background:${state.isOnline ? '#059669' : '#64748b'};">
-            ${state.isOnline ? '● Online Sync Active' : '○ Offline Mode'}
-          </button>
-        </div>
-      `;
-
-      document.getElementById('setLang').addEventListener('change', (e) => {
-        state.lang = e.target.value;
-        renderApp();
-        showToast('Language updated!');
-      });
-      document.getElementById('btnSaveProfile').addEventListener('click', () => {
-        state.profile.name = document.getElementById('setName').value.trim() || 'YESKPN Customer';
-        state.profile.address = document.getElementById('setAddr').value.trim();
-        showToast('Profile saved!');
-      });
-      container.querySelectorAll('[data-dev]').forEach(b => {
-        b.addEventListener('click', () => { state.deviceCount = parseInt(b.dataset.dev, 10); renderSettings(container); });
-      });
-      document.getElementById('btnPlanMo').addEventListener('click', () => { state.planType = 'monthly'; renderSettings(container); });
-      document.getElementById('btnPlanLife').addEventListener('click', () => { state.planType = 'life'; renderSettings(container); });
-      document.getElementById('btnToggleLock').addEventListener('click', () => {
-        state.adminBlocked = !state.adminBlocked;
-        renderSettings(container);
-      });
-      document.getElementById('btnToggleSync').addEventListener('click', () => {
-        state.isOnline = !state.isOnline;
-        renderSettings(container);
-      });
-    }
-
-    // 10. HELP & SUPPORT & SOCIAL LINKS
-    function renderHelp(container) {
-      container.innerHTML = `
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;color:#0a192f;margin-bottom:8px;">💬 Direct Help &amp; Support</h3>
-          <a href="https://wa.me/919131413962?text=Hello%20YESKPN%20Support" target="_blank" class="btn-primary" style="display:block;text-align:center;text-decoration:none;background:#16a34a;margin-bottom:8px;">
-            WhatsApp Help (+91 9131413962)
-          </a>
-          <a href="mailto:skpn633@gmail.com?subject=YESKPN%20App%20Support" class="btn-primary" style="display:block;text-align:center;text-decoration:none;background:#0284c7;">
-            Email Support (skpn633@gmail.com)
-          </a>
-        </div>
-
-        <div class="card">
-          <h4 style="font-size:13px;font-weight:800;color:#0a192f;">Report an Issue</h4>
-          <label class="form-label">Describe your problem</label>
-          <textarea id="issueTxt" rows="3" class="form-textarea" placeholder="Write issue details..."></textarea>
-          <label class="form-label">Attach Screenshot (Preview)</label>
-          <input id="issueFile" type="file" accept="image/*" class="form-input" />
-          ${state.screenshotUrl ? `<img src="${state.screenshotUrl}" alt="Screenshot Preview" style="width:100%;max-height:140px;object-fit:contain;margin-top:8px;border-radius:10px;border:1px solid #e2e8f0;" />` : ''}
-          <button id="btnSendIssue" type="button" class="btn-primary" style="margin-top:10px;">Send Report via Email</button>
-        </div>
-
-        <div class="card">
-          <h4 style="font-size:13px;font-weight:800;color:#0a192f;">Official Social Media &amp; Groups</h4>
-          <div class="social-grid">
-            <a class="soc-btn soc-yt" href="${state.social.youtube}" target="_blank">YouTube</a>
-            <a class="soc-btn soc-ig" href="${state.social.instagram}" target="_blank">Instagram</a>
-            <a class="soc-btn soc-fb" href="${state.social.facebook}" target="_blank">Facebook</a>
-            <a class="soc-btn soc-tg" href="${state.social.telegram}" target="_blank">Telegram<br/>Group</a>
-            <a class="soc-btn soc-wa" href="${state.social.whatsapp}" target="_blank">WhatsApp<br/>Group</a>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('issueFile').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { state.screenshotUrl = reader.result; renderHelp(container); };
-        reader.readAsDataURL(file);
-      });
-      document.getElementById('btnSendIssue').addEventListener('click', () => {
-        const msg = encodeURIComponent(document.getElementById('issueTxt').value.trim() || 'Need help with YESKPN app');
-        window.location.href = `mailto:skpn633@gmail.com?subject=YESKPN%20Issue%20Report&body=${msg}`;
-      });
-    }
-
-    // 11. TERMS & PRIVACY
-    function renderTerms(container) {
-      container.innerHTML = `
-        <div class="card" style="font-size:12px;line-height:1.55;color:#334155;">
-          <h3 style="font-size:14.5px;font-weight:900;color:#0a192f;margin-bottom:8px;">📜 Terms &amp; Conditions (2026)</h3>
-          <p style="margin-bottom:8px;"><strong>1. Licensing:</strong> Each YESKPN.in account is bound to the purchased device count (1, 2, or 3 devices). Sharing across unauthorized devices requires admin approval.</p>
-          <p style="margin-bottom:8px;"><strong>2. Subscription &amp; Lock:</strong> Monthly (₹99/device) or Lifetime (₹1,499/device) plans stay active as per payment status. Unpaid accounts may be temporarily locked by Admin.</p>
-          <p><strong>3. Official Support:</strong> Reach us at <strong>skpn633@gmail.com</strong> or <strong>+91 9131413962</strong>.</p>
-        </div>
-      `;
-    }
-
-    function renderPrivacy(container) {
-      container.innerHTML = `
-        <div class="card" style="font-size:12px;line-height:1.55;color:#334155;">
-          <h3 style="font-size:14.5px;font-weight:900;color:#0a192f;margin-bottom:8px;">🛡️ Privacy Policy (2026)</h3>
-          <p style="margin-bottom:8px;"><strong>1. Device Identification:</strong> In compliance with Indian data privacy guidelines, YESKPN.in uses a secure <strong>App Device ID</strong> (not raw hardware IMEI) for device security and licensing.</p>
-          <p style="margin-bottom:8px;"><strong>2. Location &amp; Storage:</strong> Location permission is used only for approximate area/city verification when enabled. Grocery lists are stored locally for offline use.</p>
-          <p><strong>3. Data Protection:</strong> We never sell your personal or business contact data to third parties.</p>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // MODALS: QUICK CATALOG (📋) & MULTI-CHANNEL SHARE
-    // =========================================================================
-    function openCatalogModal() {
-      const overlay = document.getElementById('modalOverlay');
-      document.getElementById('modalTitle').textContent = '📋 Quick Catalog List';
-      const renderCat = () => {
-        document.getElementById('modalBody').innerHTML = state.products.map(p => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;">
-            <div>
-              <div style="font-size:12.5px;font-weight:800;color:#0a192f;">${itemName(p)}</div>
-              <div style="font-size:10.5px;color:#64748b;">${p.selectedBrand} • ${p.selectedPack}${state.appMode === 'kirana' ? ` • ₹${unitPrice(p)}` : ''}</div>
-            </div>
-            <div class="qty-box">
-              <button type="button" class="qty-btn" data-cdec="${p.id}">−</button>
-              <span class="qty-val">${p.qty}</span>
-              <button type="button" class="qty-btn" data-cinc="${p.id}">+</button>
-            </div>
-          </div>
-        `).join('');
-        document.getElementById('modalFoot').innerHTML = `<button id="btnCatDone" type="button" class="btn-primary" style="width:auto;padding:8px 18px;">Done</button>`;
-        document.querySelectorAll('[data-cinc]').forEach(b => b.addEventListener('click', () => {
-          const p = state.products.find(x => x.id === b.dataset.cinc);
-          if (p) { p.qty += 1; renderCat(); renderApp(); }
-        }));
-        document.querySelectorAll('[data-cdec]').forEach(b => b.addEventListener('click', () => {
-          const p = state.products.find(x => x.id === b.dataset.cdec);
-          if (p && p.qty > 0) { p.qty -= 1; renderCat(); renderApp(); }
-        }));
-        document.getElementById('btnCatDone').addEventListener('click', () => overlay.classList.remove('open'));
-      };
-      renderCat();
-      overlay.classList.add('open');
-    }
-
-    function openShareModal() {
-      const chosen = state.products.filter(p => p.qty > 0);
-      if (chosen.length === 0) {
-        showToast('Please add at least 1 item first!');
-        return;
-      }
-      const overlay = document.getElementById('modalOverlay');
-      document.getElementById('modalTitle').textContent = 'Share Order List';
-
-      const buildText = () => {
-        const { spend } = getTotals();
-        if (state.appMode === 'home') {
-          const lines = chosen.map((p, i) => `${i + 1}. ${itemName(p)} (${p.selectedBrand}) - ${p.selectedPack} x ${p.qty}`).join('\n');
-          return `*YESKPN.in Home Order List*\nCustomer: ${state.profile.name}\n---\n${lines}\n---\n(Please confirm ₹ rates & total)\nPowered by yeskpn.in`;
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const lines = ['YESKPN.in Estimate:'];
+      let sum = 0;
+      PRODUCTS.forEach((p) => {
+        const s = state.items[p.id];
+        if (s.qty > 0) {
+          const pk = p.packs[s.packIndex];
+          const sub = pk.price * s.qty;
+          sum += sub;
+          lines.push(`• ${p.en} (${s.brand}, ${pk.label}) × ${s.qty} = ₹${sub}`);
         }
-        const lines = chosen.map((p, i) => `${i + 1}. ${itemName(p)} (${p.selectedBrand}, ${p.selectedPack}) x${p.qty} = ₹${unitPrice(p) * p.qty}`).join('\n');
-        return `*YESKPN.in Kirana Bill*\nCustomer: ${state.profile.name}\n---\n${lines}\n---\n*Grand Total: ₹${spend}*\nPowered by yeskpn.in`;
-      };
+      });
+      lines.push(`Total: ₹${sum}`);
+      const text = lines.join('\n');
+      if (navigator.share) {
+        try { await navigator.share({ title: 'YESKPN.in Estimate', text }); return; } catch (_) {}
+      }
+      navigator.clipboard?.writeText(text);
+      alert('Estimate copied!');
+    });
 
-      const renderShare = () => {
-        const ch = state.shareChannel;
-        const recipientDef = ch === 'email' ? 'skpn633@gmail.com' : '9131413962';
-        document.getElementById('modalBody').innerHTML = `
-          <div class="mode-switch">
-            <button type="button" class="mode-btn ${state.appMode === 'home' ? 'active' : ''}" data-sm="home">🏠 Home (No Rate)</button>
-            <button type="button" class="mode-btn ${state.appMode === 'kirana' ? 'active' : ''}" data-sm="kirana">🏪 Kirana (With ₹)</button>
-          </div>
-          <div class="channel-tabs">
-            <button type="button" class="ch-tab wa ${ch === 'whatsapp' ? 'active' : ''}" data-ch="whatsapp">WhatsApp</button>
-            <button type="button" class="ch-tab sms ${ch === 'sms' ? 'active' : ''}" data-ch="sms">SMS</button>
-            <button type="button" class="ch-tab email ${ch === 'email' ? 'active' : ''}" data-ch="email">Email</button>
-          </div>
-          <label class="form-label">${ch === 'email' ? 'Recipient Email' : 'Recipient Phone Number'}</label>
-          <input id="shareTo" class="form-input" value="${recipientDef}" />
-          <label class="form-label">Formatted Preview</label>
-          <textarea id="shareText" rows="6" class="form-textarea" style="font-family:monospace;font-size:11px;">${buildText()}</textarea>
-        `;
-        document.getElementById('modalFoot').innerHTML = `
-          <button id="btnCopyShare" type="button" class="pack-pill" style="padding:8px 14px;">Copy</button>
-          <button id="btnSendShare" type="button" class="btn-primary" style="width:auto;padding:8px 16px;">Send ${ch.toUpperCase()}</button>
-        `;
-        document.querySelectorAll('[data-sm]').forEach(b => b.addEventListener('click', () => {
-          state.appMode = b.dataset.sm; renderApp(); renderShare();
-        }));
-        document.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => {
-          state.shareChannel = b.dataset.ch; renderShare();
-        }));
-        document.getElementById('btnCopyShare').addEventListener('click', () => {
-          const ta = document.getElementById('shareText');
-          ta.select();
-          document.execCommand('copy');
-          showToast('Copied to clipboard!');
-        });
-        document.getElementById('btnSendShare').addEventListener('click', () => {
-          const to = document.getElementById('shareTo').value.trim();
-          const msg = encodeURIComponent(document.getElementById('shareText').value);
-          if (state.shareChannel === 'whatsapp') {
-            const digits = to.replace(/\D/g, '');
-            const num = digits.length === 10 ? '91' + digits : digits;
-            window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
-          } else if (state.shareChannel === 'sms') {
-            window.location.href = `sms:${to}?body=${msg}`;
-          } else {
-            window.location.href = `mailto:${to}?subject=${encodeURIComponent('YESKPN.in Order List')}&body=${msg}`;
-          }
-          showToast('Opening ' + state.shareChannel.toUpperCase() + '...');
-        });
-      };
+    render();
+  </script>
 
-      renderShare();
-      overlay.classList.add('open');
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
-
-    // =========================================================================
-    // INITIALIZE EVENTS
-    // =========================================================================
-    document.getElementById('btnGetStarted').addEventListener('click', () => {
-      renderLanguageGrid();
-      showScreen('screen-lang');
-    });
-    document.getElementById('btnLangNext').addEventListener('click', () => {
-      renderPermissions();
-      showScreen('screen-perm');
-    });
-    document.getElementById('btnPermContinue').addEventListener('click', () => {
-      state.page = 'products';
-      state.historyStack = [];
-      showScreen('screen-app');
-      renderApp();
-    });
-
-    document.getElementById('btnBack').addEventListener('click', navigateBack);
-    document.getElementById('btnCatalog').addEventListener('click', openCatalogModal);
-    document.getElementById('btnShareOpen').addEventListener('click', openShareModal);
-    document.getElementById('btnMenuOpen').addEventListener('click', () => {
-      renderDrawer();
-      document.getElementById('drawerOverlay').classList.add('open');
-    });
-    document.getElementById('drawerOverlay').addEventListener('click', (e) => {
-      if (e.target.id === 'drawerOverlay') e.currentTarget.classList.remove('open');
-    });
-    document.getElementById('modalClose').addEventListener('click', () => {
-      document.getElementById('modalOverlay').classList.remove('open');
-    });
-    document.getElementById('modalOverlay').addEventListener('click', (e) => {
-      if (e.target.id === 'modalOverlay') e.currentTarget.classList.remove('open');
-    });
   </script>
 </body>
 </html>

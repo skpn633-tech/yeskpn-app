@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yeskpn-v1-2026';
+const CACHE_NAME = 'yeskpn-v2-2026';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
